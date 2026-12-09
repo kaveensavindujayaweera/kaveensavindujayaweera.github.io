@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaveen Savindu Jayaweera | ERP, Analytics &amp; Operations Portfolio</title>
+  <style>
+    :root {
+      --bg: #080d1a;
+      --bg-secondary: #0f172a;
+      --card: rgba(15, 23, 42, 0.82);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.2);
+      --tag-bg: rgba(56, 189, 248, 0.11);
+      --tag-text: #7dd3fc;
+      --nav-bg: rgba(8, 13, 26, 0.86);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-secondary: #ffffff;
+      --card: rgba(255, 255, 255, 0.94);
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.11);
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-glow: rgba(2, 132, 199, 0.15);
+      --tag-bg: rgba(2, 132, 199, 0.09);
+      --tag-text: #0369a1;
+      --nav-bg: rgba(248, 250, 252, 0.9);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Subtle ERP & Aviation Layer in Background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 15%, var(--accent-glow), transparent 38%),
+        radial-gradient(circle at 85% 75%, rgba(129, 140, 248, 0.13), transparent 40%),
+        linear-gradient(to right, var(--border) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Subtle Aviation Flight Path & ERP Node Watermark (kept low-key, not highlighted) */
+    .aviation-erp-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.055;
+      overflow: hidden;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.95rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    nav { display: flex; gap: 1.25rem; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    .theme-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero Section with Attached Background Image */
+    .hero-banner-wrap {
+      position: relative;
+      margin-top: 1.5rem;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: url("bg-hero.jpg") center/cover no-repeat;
+    }
+
+    .hero-banner-overlay {
+      background: linear-gradient(115deg, rgba(8, 13, 26, 0.9) 0%, rgba(15, 23, 42, 0.76) 55%, rgba(8, 13, 26, 0.86) 100%);
+      backdrop-filter: blur(3px);
+      padding: 4.25rem 2.5rem;
+      color: #f8fafc;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    .hero h1 {
+      font-size: 2.85rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 0.85rem;
+      color: #ffffff;
+    }
+
+    .typing-line {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #38bdf8;
+      min-height: 1.9rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.2rem;
+      background: #38bdf8;
+      vertical-align: middle;
+      margin-left: 3px;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-desc {
+      color: #cbd5e1;
+      font-size: 1.03rem;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.3rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-outline {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #f8fafc;
+    }
+    .btn-outline:hover { border-color: #38bdf8; color: #7dd3fc; }
+
+    section .btn-outline {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    section .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .photo-wrapper { position: relative; display: flex; justify-content: center; }
+    .photo-glow {
+      position: absolute;
+      inset: -10px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      border-radius: 999px;
+      filter: blur(20px);
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    .profile-photo {
+      position: relative;
+      z-index: 1;
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      background: var(--bg-secondary);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .section-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.75rem;
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1.05rem;
+      font-size: 0.98rem;
+    }
+
+    .pillars { display: flex; flex-direction: column; gap: 1rem; }
+    .pillar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .pillar-card:hover { transform: translateX(4px); border-color: var(--accent); }
+    .pillar-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .pillar-card p { font-size: 0.88rem; color: var(--muted); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .project-banner {
+      height: 108px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .banner-erp { background: linear-gradient(135deg, #0f172a, #0284c7); }
+    .banner-rail { background: linear-gradient(135deg, #1e1b4b, #4f46e5); }
+    .banner-health { background: linear-gradient(135deg, #064e3b, #0d9488); }
+    .banner-travel { background: linear-gradient(135deg, #1e293b, #2563eb); }
+    .banner-hrm { background: linear-gradient(135deg, #311042, #7c3aed); }
+
+    .banner-icon {
+      font-size: 1.65rem;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .banner-badge {
+      background: rgba(15, 23, 42, 0.75);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .project-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .project-body h3 { font-size: 1.16rem; font-weight: 700; margin-bottom: 0.55rem; }
+    .project-body p { font-size: 0.93rem; color: var(--muted); margin-bottom: 1rem; }
+
+    .sub-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-top: 0.65rem;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.24rem 0.62rem;
+      border-radius: 6px;
+    }
+
+    .tag-skill {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.24rem 0.62rem;
+      border-radius: 6px;
+    }
+
+    .project-links {
+      margin-top: auto;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .yt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(239, 68, 68, 0.14);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 0.38rem 0.8rem;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .yt-btn:hover {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #ef4444;
+    }
+
+    .project-links a.secondary-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .project-links a.secondary-link:hover { text-decoration: underline; }
+
+    .timeline {
+      position: relative;
+      padding-left: 1.75rem;
+      border-left: 2px solid var(--border);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.75rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem 1.5rem;
+    }
+    .timeline-item:hover { border-color: var(--accent); }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -2.22rem;
+      top: 1.55rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+    }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .timeline-top h3 { font-size: 1.08rem; font-weight: 700; }
+    .timeline-date {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--tag-bg);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+    .timeline-org {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+    .timeline-item p { font-size: 0.92rem; color: var(--muted); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+    .skill-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+    .skill-box h3 { font-size: 1rem; margin-bottom: 0.85rem; }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .cert-card strong { font-size: 0.95rem; }
+    .cert-card span { font-size: 0.82rem; color: var(--accent); font-weight: 600; }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 2rem;
+    }
+    .contact-cards { display: flex; flex-direction: column; gap: 0.9rem; }
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      text-decoration: none;
+      color: var(--text);
+      display: block;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .contact-card:hover { border-color: var(--accent); transform: translateX(4px); }
+    .contact-card small { display: block; font-size: 0.78rem; color: var(--muted); }
+    .contact-card strong { font-size: 0.95rem; word-break: break-all; }
+
+    .contact-form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.65rem;
+    }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { outline: none; border-color: var(--accent); }
+
+    .submit-btn { width: 100%; border: none; cursor: pointer; justify-content: center; }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 820px) {
+      .hero, .about-layout, .contact-layout { grid-template-columns: 1fr; }
+      .hero-banner-overlay { padding: 2.5rem 1.35rem; }
+      .photo-wrapper { order: -1; justify-content: flex-start; }
+      .profile-photo { width: 175px; height: 175px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.15rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <!-- Subtle ERP nodes & aviation flight lines in background -->
+  <svg class="aviation-erp-layer" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M -40 620 Q 340 420 640 310 T 1240 120" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="8 8" />
+    <path d="M 80 140 L 320 220 L 560 150 L 820 260 L 1100 180" fill="none" stroke="currentColor" stroke-width="1.5" />
+    <circle cx="320" cy="220" r="6" fill="currentColor" />
+    <circle cx="560" cy="150" r="6" fill="currentColor" />
+    <circle cx="820" cy="260" r="6" fill="currentColor" />
+    <path d="M 640 310 L 656 304 L 648 318 L 652 325 L 642 316 L 634 320 L 638 312 Z" fill="currentColor" />
+  </svg>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo"><span class="logo-dot"></span> Kaveen Jayaweera</a>
+      <div class="nav-right">
+        <nav>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle color theme">
+          <span id="themeIcon">&#9728;</span> <span id="themeLabel">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-banner-wrap">
+      <div class="hero-banner-overlay">
+        <section class="hero" style="padding: 0; border: none;">
+          <div class="hero-content">
+            <div class="status-pill">
+              <span class="pulse"></span> Open to ERP &amp; Business Analytics Internships
+            </div>
+            <h1>Kaveen Savindu Jayaweera</h1>
+            <div class="typing-line">
+              <span id="typedText"></span><span class="cursor"></span>
+            </div>
+            <p class="hero-desc">
+              Third-year BSc (Hons) Business Information Systems undergraduate at the University of Sri Jayewardenepura. Bridging enterprise systems, operational data analytics, and aviation industry digital transformation.
+            </p>
+            <div class="btn-group">
+              <a href="#contact" class="btn btn-primary">Send a Message</a>
+              <a href="Kaveen_CV.pdf" download class="btn btn-outline">&#8595; Download CV</a>
+              <a href="https://www.linkedin.com/in/kaveen-jayaweera" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+              <a href="https://github.com/kaveensavindujayaweera" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+            </div>
+          </div>
+
+          <div class="photo-wrapper">
+            <div class="photo-glow"></div>
+            <img src="profile.jpg" alt="Kaveen Savindu Jayaweera" class="profile-photo" />
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section id="about" class="reveal">
+      <span class="section-tag">Introduction</span>
+      <h2>About Me</h2>
+      <div class="about-layout">
+        <div class="about-text">
+          <p>
+            I'm a third-year BSc (Hons) in Business Information Systems undergraduate at the University of Sri Jayewardenepura, with a growing interest in Enterprise Resource Planning (ERP), business processes, and data analytics.
+          </p>
+          <p>
+            My career goal is to develop my skills in ERP applications and enterprise systems, particularly in understanding how technology helps organizations improve their business operations. Through my academic studies, I'm building a foundation in databases, business analytics, and information systems, while developing practical skills in Microsoft Excel, Power BI, SQL, and related tools.
+          </p>
+          <p>
+            A field visit to C.W. Mackie PLC gave me an opportunity to observe how SAP and Power BI support real business operations. I've also gained valuable experience through university projects, student organization activities, and customer-facing work.
+          </p>
+          <p>
+            Beyond technology, I'm passionate about aviation and interested in how enterprise systems and digital transformation support the airline industry.
+          </p>
+          <p>
+            I'm currently exploring internship opportunities in ERP applications, enterprise systems, and related business analytics roles. I'm always happy to connect with professionals, students, and others who share similar interests.
+          </p>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar-card">
+            <div class="pillar-title">&#9881; ERP &amp; Enterprise Systems</div>
+            <p>Mapping business workflows and exploring how SAP and integrated systems streamline supply chain, sales, and inventory.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">&#128202; Data &amp; Business Analytics</div>
+            <p>Building interactive reporting dashboards and querying structured databases using Power BI, DAX, SQL, and Excel.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">&#9992; Aviation &amp; Airline Operations</div>
+            <p>Trained in airline operations, flight dispatch, and aviation management alongside enterprise digital systems.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal">
+      <span class="section-tag">Portfolio Work</span>
+      <h2>Projects &amp; Competitions</h2>
+      <div class="projects-grid">
+        <!-- Project 1: C.W. Mackie PLC -->
+        <article class="project-card">
+          <div class="project-banner banner-erp">
+            <div class="banner-icon">&#128200;</div>
+            <span class="banner-badge">Jun 2026 &ndash; Oct 2026 &bull; Industry Study</span>
+          </div>
+          <div class="project-body">
+            <h3>C.W. Mackie PLC &ndash; Business Analytics Field Study</h3>
+            <p>
+              Examined how operational enterprise data from SAP feeds Power BI dashboards to support sales tracking, inventory monitoring, manufacturing analytics, and product decisions.
+            </p>
+            <span class="sub-label">Languages &amp; Tools</span>
+            <div class="tags">
+              <span class="tag">SAP</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">DAX</span>
+              <span class="tag">Power Query</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Excel</span>
+            </div>
+            <span class="sub-label">Skills Gained</span>
+            <div class="tags">
+              <span class="tag-skill">ERP Process Mapping</span>
+              <span class="tag-skill">KPI Dashboard Analysis</span>
+              <span class="tag-skill">Operational Decision Support</span>
+            </div>
+            <div class="project-links">
+              <a href="https://youtu.be/nk6rPkBPp0A?feature=shared" target="_blank" rel="noopener" class="yt-btn">&#9654; Watch Field Visit Video</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: HRM Workplace Exhaustion -->
+        <article class="project-card">
+          <div class="project-banner banner-hrm">
+            <div class="banner-icon">&#128101;</div>
+            <span class="banner-badge">HRM Project &bull; Workforce &amp; Burnout</span>
+          </div>
+          <div class="project-body">
+            <h3>Workplace Exhaustion &amp; Workforce Alignment Study (HRM)</h3>
+            <p>
+              Analyzed human resource challenges around role-skill mismatch, workplace exhaustion, sudden terminations, fair compensation, and early grievance handling in organizations.
+            </p>
+            <span class="sub-label">Tools &amp; Methods</span>
+            <div class="tags">
+              <span class="tag">HR Process Analysis</span>
+              <span class="tag">Case &amp; Scenario Research</span>
+              <span class="tag">Presentation &amp; Storytelling</span>
+            </div>
+            <span class="sub-label">Skills Gained</span>
+            <div class="tags">
+              <span class="tag-skill">Role-Fit &amp; Burnout Diagnosis</span>
+              <span class="tag-skill">Fair Compensation &amp; Grievance Framing</span>
+              <span class="tag-skill">Productivity vs. Morale Insight</span>
+            </div>
+            <div class="project-links">
+              <a href="https://m.youtube.com/watch?v=Qjmp1Ou8Hr4" target="_blank" rel="noopener" class="yt-btn">&#9654; Watch HRM Video</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Sahurda Phase 1 & 2 -->
+        <article class="project-card">
+          <div class="project-banner banner-health">
+            <div class="banner-icon">&#128187;</div>
+            <span class="banner-badge">Aug 2025 &ndash; Apr 2026 &bull; Phase 1 &amp; 2</span>
+          </div>
+          <div class="project-body">
+            <h3>Sahurda &ndash; Mental Health Web Application</h3>
+            <p>
+              Researched mental health support gaps in Phase 1 and developed web features and database structure in Phase 2, presenting both stages clearly to stakeholders.
+            </p>
+            <span class="sub-label">Languages &amp; Tools</span>
+            <div class="tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">SQL</span>
+            </div>
+            <span class="sub-label">Skills Gained</span>
+            <div class="tags">
+              <span class="tag-skill">Web Development</span>
+              <span class="tag-skill">Database Design</span>
+              <span class="tag-skill">Problem Research &amp; Pitching</span>
+            </div>
+            <div class="project-links">
+              <a href="https://m.youtube.com/watch?v=kVcjp7rlJEA" target="_blank" rel="noopener" class="yt-btn">&#9654; Phase 1 Video</a>
+              <a href="https://m.youtube.com/watch?v=wBDNDS6hm-w" target="_blank" rel="noopener" class="yt-btn">&#9654; Phase 2 Video</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Sri Lanka Railways Redesign -->
+        <article class="project-card">
+          <div class="project-banner banner-rail">
+            <div class="banner-icon">&#127942;</div>
+            <span class="banner-badge">1st Runner-Up &bull; Dhack Designathon</span>
+          </div>
+          <div class="project-body">
+            <h3>Sri Lanka Railways Website Redesign</h3>
+            <p>
+              Identified passenger booking usability issues, designed a cleaner interface layout, and pitched the redesigned experience to judges.
+            </p>
+            <span class="sub-label">Languages &amp; Tools</span>
+            <div class="tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">Figma</span>
+              <span class="tag">Google Stitch</span>
+            </div>
+            <span class="sub-label">Skills Gained</span>
+            <div class="tags">
+              <span class="tag-skill">UI/UX Wireframing</span>
+              <span class="tag-skill">Usability Analysis</span>
+              <span class="tag-skill">Pitch Presentation</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/kaveensavindujayaweera" target="_blank" rel="noopener" class="secondary-link">Explore GitHub &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5: TravelMate Sri Lanka -->
+        <article class="project-card">
+          <div class="project-banner banner-travel">
+            <div class="banner-icon">&#127758;</div>
+            <span class="banner-badge">University Project &bull; Web &amp; Database</span>
+          </div>
+          <div class="project-body">
+            <h3>TravelMate Sri Lanka &ndash; Tourism Web Platform</h3>
+            <p>
+              Researched traveller needs, built and supported the database layer, and pitched a unified tourism platform for exploring Sri Lanka.
+            </p>
+            <span class="sub-label">Languages &amp; Tools</span>
+            <div class="tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">SQL</span>
+            </div>
+            <span class="sub-label">Skills Gained</span>
+            <div class="tags">
+              <span class="tag-skill">Database Support</span>
+              <span class="tag-skill">User Research</span>
+              <span class="tag-skill">Solution Pitching</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/kaveensavindujayaweera" target="_blank" rel="noopener" class="secondary-link">Explore GitHub &rarr;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="reveal">
+      <span class="section-tag">Background</span>
+      <h2>Experience &amp; Leadership</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-top">
+            <h3>Supply Chain Coordinator</h3>
+            <span class="timeline-date">Jul 2026 &ndash; Present</span>
+          </div>
+          <div class="timeline-org">USJ ISACA Student Group</div>
+          <p>
+            Manage inventory, procure event materials, and coordinate event logistics with team members.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-top">
+            <h3>Active Member</h3>
+            <span class="timeline-date">Mar 2025 &ndash; Present</span>
+          </div>
+          <div class="timeline-org">Students Association of Information Technology (SAIT) &bull; USJ</div>
+          <p>
+            Collaborate on department technology events, hackathons, and peer learning programs at the University of Sri Jayewardenepura.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-top">
+            <h3>Sales Promoter (Seasonal)</h3>
+            <span class="timeline-date">Dec 2025</span>
+          </div>
+          <div class="timeline-org">Ebony Holdings (Pvt) Ltd</div>
+          <p>
+            Supported customer-facing promotional activities, strengthening direct communication, customer engagement, and workload prioritization.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-top">
+            <h3>Sales Representative &amp; Retail Cashier</h3>
+            <span class="timeline-date">Jul 2024 &ndash; Dec 2024</span>
+          </div>
+          <div class="timeline-org">Anusha Distributors</div>
+          <p>
+            Managed relationships with over 50 customers, improving customer satisfaction while handling sales, retail transactions, and customer service.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="reveal">
+      <span class="section-tag">Capabilities</span>
+      <h2>Skills, Certifications &amp; Education</h2>
+
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>ERP &amp; Data Analytics</h3>
+          <div class="tags">
+            <span class="tag">SAP (Operational Exposure)</span>
+            <span class="tag">Microsoft Power BI</span>
+            <span class="tag">DAX</span>
+            <span class="tag">Power Query</span>
+            <span class="tag">Microsoft Excel</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Microsoft Access</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Web &amp; Design Tools</h3>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Figma</span>
+            <span class="tag">Google Stitch</span>
+            <span class="tag">Git &amp; GitHub</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Business &amp; Operations</h3>
+          <div class="tags">
+            <span class="tag">Business Process Analysis</span>
+            <span class="tag">Supply Chain Logistics</span>
+            <span class="tag">HRM &amp; Workforce Insight</span>
+            <span class="tag">Customer Service</span>
+            <span class="tag">Public Speaking</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom: 1rem; font-size: 1.15rem;">Certifications &amp; Specialized Training</h3>
+      <div class="cert-grid" style="margin-bottom: 2.25rem;">
+        <div class="cert-card">
+          <strong>Analysis and Reporting for Supply Chain Management</strong>
+          <span>Project Management Institute (PMI) &bull; 2026</span>
+        </div>
+        <div class="cert-card">
+          <strong>International Logistics: The AI-Driven Supply Chain Manager</strong>
+          <span>LinkedIn Learning &bull; 2026</span>
+        </div>
+        <div class="cert-card">
+          <strong>Diploma in Aviation, Airlines, Air Transportation &amp; Airports</strong>
+          <span>Udemy &bull; 2026</span>
+        </div>
+        <div class="cert-card">
+          <strong>Data Science &amp; Analytics</strong>
+          <span>HP LIFE &bull; 2025</span>
+        </div>
+        <div class="cert-card">
+          <strong>Airline Operations: Flight Planning &amp; Flight Dispatch</strong>
+          <span>Udemy &bull; 2025</span>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom: 1rem; font-size: 1.15rem;">Education</h3>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <strong>BSc (Hons) in Business Information Systems</strong>
+          <span>University of Sri Jayewardenepura &bull; 2024 &ndash; 2028 (Year 3)</span>
+        </div>
+        <div class="cert-card">
+          <strong>G.C.E. Advanced Level (Commerce Stream)</strong>
+          <span>Bandaranayake College, Gampaha &bull; 3 A Passes (District Rank 85)</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <span class="section-tag">Connect</span>
+      <h2>Get In Touch</h2>
+      <div class="contact-layout">
+        <div class="contact-cards">
+          <a href="mailto:kaveensavindujayaweera@gmail.com" class="contact-card">
+            <small>Email Address</small>
+            <strong>kaveensavindujayaweera@gmail.com</strong>
+          </a>
+          <a href="tel:+94784379894" class="contact-card">
+            <small>Phone / WhatsApp</small>
+            <strong>+94 78 437 9894</strong>
+          </a>
+          <a href="https://www.linkedin.com/in/kaveen-jayaweera" target="_blank" rel="noopener" class="contact-card">
+            <small>LinkedIn Profile</small>
+            <strong>linkedin.com/in/kaveen-jayaweera</strong>
+          </a>
+          <a href="https://github.com/kaveensavindujayaweera" target="_blank" rel="noopener" class="contact-card">
+            <small>GitHub Repositories</small>
+            <strong>github.com/kaveensavindujayaweera</strong>
+          </a>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <h3 style="margin-bottom: 0.35rem;">Direct Message</h3>
+          <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 1.1rem;">
+            Have an internship opportunity or want to connect? Send a message directly to my email.
+          </p>
+          <div class="form-group">
+            <label for="senderName">Your Name</label>
+            <input type="text" id="senderName" required placeholder="e.g. Kasun Perera" />
+          </div>
+          <div class="form-group">
+            <label for="senderSubject">Subject</label>
+            <input type="text" id="senderSubject" required placeholder="e.g. ERP Internship Opportunity" />
+          </div>
+          <div class="form-group">
+            <label for="senderMessage">Message</label>
+            <textarea id="senderMessage" rows="4" required placeholder="Write your message here..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary submit-btn">Send via Email App &rarr;</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Kaveen Savindu Jayaweera &bull; Built for GitHub Pages
+  </footer>
+
+  <script>
+    const roles = [
+      "ERP Applications & Enterprise Systems Enthusiast",
+      "Business & Data Analytics Undergraduate (Power BI / SQL)",
+      "Business Information Systems & Operations Explorer"
+    ];
+    let roleIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+    const typedEl = document.getElementById("typedText");
+
+    function typeLoop() {
+      const current = roles[roleIdx];
+      if (!deleting) {
+        typedEl.textContent = current.slice(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 1800);
+          return;
+        }
+      } else {
+        typedEl.textContent = current.slice(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+        }
+      }
+      setTimeout(typeLoop, deleting ? 35 : 65);
+    }
+    typeLoop();
+
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+    const root = document.documentElement;
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      themeIcon.innerHTML = next === "dark" ? "&#9728;" : "&#9790;";
+      themeLabel.textContent = next === "dark" ? "Light" : "Dark";
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      const subject = document.getElementById("senderSubject").value.trim();
+      const message = document.getElementById("senderMessage").value.trim();
+      const body = encodeURIComponent("Hi Kaveen,
+
+" + message + "
+
+Best regards,
+" + name);
+      window.location.href = "mailto:kaveensavindujayaweera@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + body;
+    });
+  </script>
+</body>
+</html>
