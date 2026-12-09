@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaveen Savindu Jayaweera | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f1216;
+      --bg-alt: #161a20;
+      --card: #1c2128;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Full-Screen Hero Section (Imozar Style) */
+    .hero-screen {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        linear-gradient(180deg, rgba(12, 15, 20, 0.72) 0%, rgba(15, 18, 22, 0.65) 55%, rgba(15, 18, 22, 1) 100%),
+        radial-gradient(ellipse at 50% 35%, rgba(56, 189, 248, 0.14) 0%, rgba(15, 23, 42, 0.4) 55%, rgba(10, 12, 16, 0.95) 100%),
+        linear-gradient(135deg, #1b2432 0%, #11161d 48%, #0b0e13 100%);
+      overflow: hidden;
+    }
+
+    /* Subtle ERP & Aviation Scenic Background SVG (No extra image file needed) */
+    .hero-scenic-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+    }
+
+    /* Transparent Top Navbar */
+    .top-nav {
+      position: relative;
+      z-index: 10;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    /* Centered Hero Content */
+    .hero-center {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2rem 1.5rem 5rem;
+      max-width: 780px;
+      margin: auto;
+    }
+
+    .avatar-ring {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 1.65rem;
+      border-radius: 50%;
+      padding: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .hero-center h1 {
+      font-size: 2.85rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-role {
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: rgba(255, 255, 255, 0.82);
+      min-height: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn-hero {
+      padding: 0.68rem 1.4rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-hero-solid {
+      background: #ffffff;
+      color: #0f1216;
+      border: 1px solid #ffffff;
+    }
+
+    .btn-hero-solid:hover {
+      background: transparent;
+      color: #ffffff;
+    }
+
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-hero-ghost:hover {
+      background: #ffffff;
+      color: #0f1216;
+      border-color: #ffffff;
+    }
+
+    /* Main Content Sections */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #ffffff;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-line {
+      width: 48px;
+      height: 2px;
+      background: var(--accent);
+      margin: 0 auto;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: #d1d5db;
+      margin-bottom: 1.1rem;
+      font-size: 0.98rem;
+    }
+
+    .focus-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .focus-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      border-radius: 6px;
+    }
+
+    .focus-item h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+    }
+
+    .focus-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .project-meta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.65rem;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      color: #d1d5db;
+      margin-bottom: 1rem;
+    }
+
+    .label-small {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #e5e7eb;
+      font-size: 0.76rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .project-footer {
+      margin-top: auto;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .yt-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 0.5rem 0.9rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .yt-toggle-btn:hover {
+      background: rgba(239, 68, 68, 0.24);
+      color: #ffffff;
+    }
+
+    .yt-drawer {
+      display: none;
+      background: rgba(15, 18, 22, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.85rem;
+    }
+
+    .yt-drawer.open {
+      display: block;
+    }
+
+    .yt-drawer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .yt-direct-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #ef4444;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.42rem 0.8rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .yt-direct-link:hover {
+      background: #dc2626;
+    }
+
+    .yt-url-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .yt-url-row a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .yt-url-row a:hover {
+      text-decoration: underline;
+    }
+
+    .git-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .git-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Experience */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .exp-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.4rem 1.6rem;
+    }
+
+    .exp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .exp-top h3 {
+      font-size: 1.05rem;
+      color: #ffffff;
+    }
+
+    .exp-date {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .exp-org {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-item p {
+      font-size: 0.92rem;
+      color: #d1d5db;
+    }
+
+    /* Skills & Certs */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.4rem;
+    }
+
+    .skill-card h3 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      margin-bottom: 0.85rem;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.15rem 1.3rem;
+    }
+
+    .cert-card strong {
+      display: block;
+      font-size: 0.94rem;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+
+    .cert-card span {
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 2rem;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      text-decoration: none;
+      color: #ffffff;
+      display: block;
+      transition: border-color 0.2s;
+    }
+
+    .contact-box:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .contact-box small {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-box strong {
+      font-size: 0.95rem;
+      word-break: break-all;
+    }
+
+    .contact-form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.65rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .submit-btn {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 780px) {
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-center h1 {
+        font-size: 2.15rem;
+      }
+      .top-nav {
+        padding: 1.25rem;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Full-Screen Moody Dark Hero -->
+  <header class="hero-screen" id="home">
+    <svg class="hero-scenic-svg" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M0 540 L240 390 L480 490 L760 320 L1080 460 L1440 340 L1440 800 L0 800 Z" fill="#1e293b" opacity="0.55" />
+      <path d="M0 620 L340 470 L660 570 L980 430 L1440 560 L1440 800 L0 800 Z" fill="#0f172a" opacity="0.85" />
+      <polyline points="140,240 380,290 640,210 920,270 1240,190" fill="none" stroke="#94a3b8" stroke-width="1" />
+      <circle cx="380" cy="290" r="4" fill="#94a3b8" />
+      <circle cx="640" cy="210" r="4" fill="#94a3b8" />
+      <circle cx="920" cy="270" r="4" fill="#94a3b8" />
+      <path d="M 180 510 Q 680 280 1260 150" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 8" />
+      <path d="M 965 218 L 979 213 L 972 225 L 976 231 L 967 223 L 960 226 L 963 219 Z" fill="#cbd5e1" />
+    </svg>
+
+    <div class="top-nav">
+      <a href="#home" class="brand">Kaveen</a>
+      <nav class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="hero-center">
+      <div class="avatar-ring">
+        <img src="profile.jpg" alt="Kaveen Savindu Jayaweera" />
+      </div>
+      <h1>Hi, I'm Kaveen Jayaweera</h1>
+      <div class="hero-role" id="roleText">BIS UNDERGRADUATE &bull; ERP &amp; DATA ANALYTICS</div>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-hero btn-hero-solid">View My Work</a>
+        <a href="Kaveen_CV.pdf" download class="btn-hero btn-hero-ghost">Download CV</a>
+        <a href="https://www.linkedin.com/in/kaveen-jayaweera" target="_blank" rel="noopener" class="btn-hero btn-hero-ghost">LinkedIn</a>
+        <a href="https://github.com/kaveensavindujayaweera" target="_blank" rel="noopener" class="btn-hero btn-hero-ghost">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- About Section -->
+    <section id="about" class="reveal">
+      <div class="section-header">
+        <h2>About Me</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm a third-year BSc (Hons) in Business Information Systems undergraduate at the University of Sri Jayewardenepura, with a growing interest in Enterprise Resource Planning (ERP), business processes, and data analytics.
+          </p>
+          <p>
+            My career goal is to develop my skills in ERP applications and enterprise systems, particularly in understanding how technology helps organizations improve their business operations. Through my academic studies, I'm building a foundation in databases, business analytics, and information systems, while developing practical skills in Microsoft Excel, Power BI, SQL, and related tools.
+          </p>
+          <p>
+            A field visit to C.W. Mackie PLC gave me an opportunity to observe how SAP and Power BI support real business operations. I've also gained valuable experience through university projects, student organization activities, and customer-facing work.
+          </p>
+          <p>
+            Beyond technology, I'm passionate about aviation and interested in how enterprise systems and digital transformation support the airline industry.
+          </p>
+          <p>
+            I'm currently exploring internship opportunities in ERP applications, enterprise systems, and related business analytics roles. I'm always happy to connect with professionals, students, and others who share similar interests.
+          </p>
+        </div>
+
+        <div class="focus-list">
+          <div class="focus-item">
+            <h3>ERP &amp; Business Processes</h3>
+            <p>Understanding how SAP and enterprise applications integrate sales, inventory, and supply chain operations.</p>
+          </div>
+          <div class="focus-item">
+            <h3>Data &amp; Business Analytics</h3>
+            <p>Analyzing operational data and building decision dashboards with Power BI, DAX, SQL, and Microsoft Excel.</p>
+          </div>
+          <div class="focus-item">
+            <h3>Operations &amp; Aviation</h3>
+            <p>Exploring airline operations, flight dispatch fundamentals, and enterprise digital transformation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects / Work Section -->
+    <section id="projects" class="reveal">
+      <div class="section-header">
+        <h2>Projects &amp; Work</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: C.W. Mackie PLC -->
+        <article class="project-card">
+          <div class="project-meta">Jun 2026 &ndash; Oct 2026 &bull; Industry Field Study</div>
+          <h3>C.W. Mackie PLC &ndash; Business Analytics Visit</h3>
+          <p>
+            Observed how SAP and Power BI support real business operations across sales tracking, inventory monitoring, manufacturing performance, and product decisions.
+          </p>
+          <span class="label-small">Languages &amp; Tools</span>
+          <div class="tags">
+            <span class="tag">SAP</span>
+            <span class="tag">Power BI</span>
+            <span class="tag">DAX</span>
+            <span class="tag">Power Query</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Excel</span>
+          </div>
+          <span class="label-small">Skills Gained</span>
+          <div class="tags">
+            <span class="tag">ERP Process Observation</span>
+            <span class="tag">Operational Analytics</span>
+            <span class="tag">KPI Reporting</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="yt-toggle-btn" onclick="toggleYt('yt-mackie', this)">
+              <span>&#9654; YouTube Video (Click to Toggle)</span>
+              <span>+</span>
+            </button>
+            <div class="yt-drawer" id="yt-mackie">
+              <div class="yt-drawer-links">
+                <a href="https://youtu.be/nk6rPkBPp0A?feature=shared" target="_blank" rel="noopener" class="yt-direct-link">&#9654; Open on YouTube</a>
+              </div>
+              <div class="yt-url-row">
+                <span>Link: <a href="https://youtu.be/nk6rPkBPp0A?feature=shared" target="_blank" rel="noopener">https://youtu.be/nk6rPkBPp0A?feature=shared</a></span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: HRM Workplace Exhaustion -->
+        <article class="project-card">
+          <div class="project-meta">HRM Project &bull; Workforce &amp; Organizational Behavior</div>
+          <h3>Workplace Exhaustion &amp; Role Alignment Study (HRM)</h3>
+          <p>
+            Examined workplace exhaustion caused by skill-role mismatches, heavy workloads, sudden dismissals, and unfair pay, highlighting structured grievance handling and fair performance reviews.
+          </p>
+          <span class="label-small">Tools &amp; Methods</span>
+          <div class="tags">
+            <span class="tag">HR Process Analysis</span>
+            <span class="tag">Case Scenario Design</span>
+            <span class="tag">Video Presentation</span>
+          </div>
+          <span class="label-small">Skills Gained</span>
+          <div class="tags">
+            <span class="tag">Role-Fit &amp; Burnout Diagnosis</span>
+            <span class="tag">Employee Retention Strategy</span>
+            <span class="tag">Grievance Management Insight</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="yt-toggle-btn" onclick="toggleYt('yt-hrm', this)">
+              <span>&#9654; YouTube Video (Click to Toggle)</span>
+              <span>+</span>
+            </button>
+            <div class="yt-drawer" id="yt-hrm">
+              <div class="yt-drawer-links">
+                <a href="https://m.youtube.com/watch?v=Qjmp1Ou8Hr4" target="_blank" rel="noopener" class="yt-direct-link">&#9654; Open on YouTube</a>
+              </div>
+              <div class="yt-url-row">
+                <span>Link: <a href="https://m.youtube.com/watch?v=Qjmp1Ou8Hr4" target="_blank" rel="noopener">https://m.youtube.com/watch?v=Qjmp1Ou8Hr4</a></span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Sahurda Phase 1 & 2 -->
+        <article class="project-card">
+          <div class="project-meta">Aug 2025 &ndash; Apr 2026 &bull; Phase 1 &amp; Phase 2</div>
+          <h3>Sahurda &ndash; Mental Health Web Application</h3>
+          <p>
+            Researched mental health support needs in Phase 1 and developed web interfaces and database structure in Phase 2, presenting both project stages.
+          </p>
+          <span class="label-small">Languages &amp; Tools</span>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">SQL</span>
+          </div>
+          <span class="label-small">Skills Gained</span>
+          <div class="tags">
+            <span class="tag">Web Development</span>
+            <span class="tag">Database Design</span>
+            <span class="tag">Research &amp; Pitching</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="yt-toggle-btn" onclick="toggleYt('yt-sahurda', this)">
+              <span>&#9654; YouTube Videos &ndash; Phase 1 &amp; 2 (Click to Toggle)</span>
+              <span>+</span>
+            </button>
+            <div class="yt-drawer" id="yt-sahurda">
+              <div class="yt-drawer-links">
+                <a href="https://m.youtube.com/watch?v=kVcjp7rlJEA" target="_blank" rel="noopener" class="yt-direct-link">&#9654; Phase 1 Video</a>
+                <a href="https://m.youtube.com/watch?v=wBDNDS6hm-w" target="_blank" rel="noopener" class="yt-direct-link">&#9654; Phase 2 Video</a>
+              </div>
+              <div class="yt-url-row">
+                <span>Phase 1: <a href="https://m.youtube.com/watch?v=kVcjp7rlJEA" target="_blank" rel="noopener">https://m.youtube.com/watch?v=kVcjp7rlJEA</a></span>
+                <span>Phase 2: <a href="https://m.youtube.com/watch?v=wBDNDS6hm-w" target="_blank" rel="noopener">https://m.youtube.com/watch?v=wBDNDS6hm-w</a></span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Sri Lanka Railways Redesign -->
+        <article class="project-card">
+          <div class="project-meta">1st Runner-Up &bull; Dhack Designathon</div>
+          <h3>Sri Lanka Railways Website Redesign</h3>
+          <p>
+            Identified passenger booking usability issues, designed a cleaner interface, and presented the solution to judges.
+          </p>
+          <span class="label-small">Languages &amp; Tools</span>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">Figma</span>
+            <span class="tag">Google Stitch</span>
+          </div>
+          <span class="label-small">Skills Gained</span>
+          <div class="tags">
+            <span class="tag">UI/UX Wireframing</span>
+            <span class="tag">Usability Analysis</span>
+            <span class="tag">Pitch Presentation</span>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/kaveensavindujayaweera" target="_blank" rel="noopener" class="git-link">View on GitHub &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Project 5: TravelMate Sri Lanka -->
+        <article class="project-card">
+          <div class="project-meta">University Project &bull; Web &amp; Database</div>
+          <h3>TravelMate Sri Lanka &ndash; Tourism Web Platform</h3>
+          <p>
+            Researched traveller needs, supported database development, and pitched a unified tourism platform for Sri Lanka.
+          </p>
+          <span class="label-small">Languages &amp; Tools</span>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">SQL</span>
+          </div>
+          <span class="label-small">Skills Gained</span>
+          <div class="tags">
+            <span class="tag">Database Support</span>
+            <span class="tag">User Research</span>
+            <span class="tag">Solution Pitching</span>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/kaveensavindujayaweera" target="_blank" rel="noopener" class="git-link">View on GitHub &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="reveal">
+      <div class="section-header">
+        <h2>Experience &amp; Leadership</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="exp-list">
+        <div class="exp-item">
+          <div class="exp-top">
+            <h3>Supply Chain Coordinator</h3>
+            <span class="exp-date">Jul 2026 &ndash; Present</span>
+          </div>
+          <div class="exp-org">USJ ISACA Student Group</div>
+          <p>Manage inventory, purchase event materials, and coordinate event logistics with organizers.</p>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-top">
+            <h3>Active Member</h3>
+            <span class="exp-date">Mar 2025 &ndash; Present</span>
+          </div>
+          <div class="exp-org">Students Association of Information Technology (SAIT) &bull; USJ</div>
+          <p>Support student technology initiatives, workshops, and collaborative activities at the University of Sri Jayewardenepura.</p>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-top">
+            <h3>Sales Promoter (Seasonal)</h3>
+            <span class="exp-date">Dec 2025</span>
+          </div>
+          <div class="exp-org">Ebony Holdings (Pvt) Ltd</div>
+          <p>Supported customer-facing promotional activities, strengthening direct communication and customer engagement.</p>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-top">
+            <h3>Sales Representative &amp; Retail Cashier</h3>
+            <span class="exp-date">Jul 2024 &ndash; Dec 2024</span>
+          </div>
+          <div class="exp-org">Anusha Distributors</div>
+          <p>Managed relationships with over 50 customers, improving customer satisfaction while handling sales and retail transactions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Certifications -->
+    <section id="skills" class="reveal">
+      <div class="section-header">
+        <h2>Skills &amp; Credentials</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>ERP &amp; Data Analytics</h3>
+          <div class="tags">
+            <span class="tag">SAP (Operational Exposure)</span>
+            <span class="tag">Microsoft Power BI</span>
+            <span class="tag">DAX</span>
+            <span class="tag">Power Query</span>
+            <span class="tag">Microsoft Excel</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Microsoft Access</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Web &amp; Design Tools</h3>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Figma</span>
+            <span class="tag">Google Stitch</span>
+            <span class="tag">Git &amp; GitHub</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Operations &amp; Soft Skills</h3>
+          <div class="tags">
+            <span class="tag">Business Process Analysis</span>
+            <span class="tag">Supply Chain Coordination</span>
+            <span class="tag">HRM &amp; Workforce Insight</span>
+            <span class="tag">Public Speaking</span>
+            <span class="tag">Customer Service</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-grid">
+        <div class="cert-card">
+          <strong>BSc (Hons) in Business Information Systems</strong>
+          <span>University of Sri Jayewardenepura &bull; 2024 &ndash; 2028 (Year 3)</span>
+        </div>
+        <div class="cert-card">
+          <strong>G.C.E. Advanced Level (Commerce Stream)</strong>
+          <span>Bandaranayake College, Gampaha &bull; 3 A Passes (District Rank 85)</span>
+        </div>
+        <div class="cert-card">
+          <strong>Analysis and Reporting for Supply Chain Management</strong>
+          <span>Project Management Institute (PMI) &bull; 2026</span>
+        </div>
+        <div class="cert-card">
+          <strong>International Logistics: The AI-Driven Supply Chain Manager</strong>
+          <span>LinkedIn Learning &bull; 2026</span>
+        </div>
+        <div class="cert-card">
+          <strong>Diploma in Aviation, Airlines, Air Transportation &amp; Airports</strong>
+          <span>Udemy &bull; 2026</span>
+        </div>
+        <div class="cert-card">
+          <strong>Data Science &amp; Analytics / Flight Planning &amp; Dispatch</strong>
+          <span>HP LIFE (2025) &amp; Udemy (2025)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="reveal">
+      <div class="section-header">
+        <h2>Contact</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <a href="mailto:kaveensavindujayaweera@gmail.com" class="contact-box">
+            <small>Email</small>
+            <strong>kaveensavindujayaweera@gmail.com</strong>
+          </a>
+          <a href="tel:+94784379894" class="contact-box">
+            <small>Phone / WhatsApp</small>
+            <strong>+94 78 437 9894</strong>
+          </a>
+          <a href="https://www.linkedin.com/in/kaveen-jayaweera" target="_blank" rel="noopener" class="contact-box">
+            <small>LinkedIn</small>
+            <strong>linkedin.com/in/kaveen-jayaweera</strong>
+          </a>
+          <a href="https://github.com/kaveensavindujayaweera" target="_blank" rel="noopener" class="contact-box">
+            <small>GitHub</small>
+            <strong>github.com/kaveensavindujayaweera</strong>
+          </a>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="senderName">Your Name</label>
+            <input type="text" id="senderName" required placeholder="Enter your name" />
+          </div>
+          <div class="form-group">
+            <label for="senderSubject">Subject</label>
+            <input type="text" id="senderSubject" required placeholder="e.g. ERP Internship Opportunity" />
+          </div>
+          <div class="form-group">
+            <label for="senderMessage">Message</label>
+            <textarea id="senderMessage" rows="4" required placeholder="Write your message..."></textarea>
+          </div>
+          <button type="submit" class="btn-hero btn-hero-solid submit-btn">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Kaveen Savindu Jayaweera &bull; Hosted on GitHub Pages
+  </footer>
+
+  <script>
+    function toggleYt(id, btn) {
+      const drawer = document.getElementById(id);
+      const isOpen = drawer.classList.contains("open");
+      drawer.classList.toggle("open");
+      const signSpan = btn.querySelectorAll("span")[1];
+      if (signSpan) {
+        signSpan.textContent = isOpen ? "+" : "−";
+      }
+    }
+
+    const subtitles = [
+      "BIS UNDERGRADUATE • ERP & DATA ANALYTICS",
+      "ENTERPRISE SYSTEMS • POWER BI • SQL",
+      "BUSINESS PROCESSES & OPERATIONS"
+    ];
+    let idx = 0;
+    const roleEl = document.getElementById("roleText");
+    setInterval(() => {
+      idx = (idx + 1) % subtitles.length;
+      roleEl.style.opacity = 0;
+      setTimeout(() => {
+        roleEl.textContent = subtitles[idx];
+        roleEl.style.opacity = 1;
+      }, 250);
+    }, 3200);
+    roleEl.style.transition = "opacity 0.25s ease";
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      const subject = document.getElementById("senderSubject").value.trim();
+      const message = document.getElementById("senderMessage").value.trim();
+      const body = encodeURIComponent("Hi Kaveen,
+
+" + message + "
+
+Best regards,
+" + name);
+      window.location.href = "mailto:kaveensavindujayaweera@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + body;
+    });
+  </script>
+</body>
+</html>
