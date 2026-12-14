@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaveen Savindu Jayaweera | Business Information Systems &amp; ERP Portfolio</title>
+  <meta name="description" content="Portfolio of Kaveen Savindu Jayaweera — Third-Year BSc (Hons) Business Information Systems Undergraduate at University of Sri Jayewardenepura, Aspiring ERP &amp; Business Analytics Intern, and Aviation Enthusiast." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-hero: linear-gradient(135deg, #c2410c 0%, #9a3412 52%, #431407 100%);
+      --bg-marquee: linear-gradient(160deg, #4338ca 0%, #3730a3 55%, #1e1b4b 100%);
+      --bg-about: linear-gradient(160deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%);
+      --bg-projects: linear-gradient(160deg, #4c1d95 0%, #5b21b6 50%, #2e1065 100%);
+      --bg-skills: linear-gradient(160deg, #9d174d 0%, #be185d 50%, #500724 100%);
+      --bg-certs: linear-gradient(160deg, #b45309 0%, #d97706 50%, #451a03 100%);
+      --bg-experience: linear-gradient(160deg, #991b1b 0%, #b91c1c 50%, #450a0a 100%);
+      --bg-connect: linear-gradient(160deg, #0f172a 0%, #1e293b 60%, #020617 100%);
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-hover: rgba(255, 255, 255, 0.14);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.84);
+      --text-muted: rgba(255, 255, 255, 0.65);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-pill: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      background-color: #0f172a;
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Section Shell */
+    section.story-block {
+      position: relative;
+      width: 100%;
+      padding: 6rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Pill Badges & Buttons */
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1.1rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #fff;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+      background: #f8fafc;
+    }
+
+    .btn-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-glass:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Section 1: Hero */
+    #hero {
+      min-height: 100vh;
+      background: var(--bg-hero);
+      text-align: center;
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 6vw, 4.75rem);
+      font-weight: 800;
+      line-height: 1.08;
+      margin: 1.5rem auto 1.25rem;
+      max-width: 860px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      color: var(--text-secondary);
+      max-width: 720px;
+      margin: 0 auto 2.25rem;
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .scroll-hint {
+      margin-top: 3rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* Section 2: Royal Indigo Portrait & Dual-Direction Marquee Showcase */
+    #showcase {
+      min-height: 100vh;
+      background: var(--bg-marquee);
+      padding: 4rem 0 3.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      position: relative;
+    }
+
+    .arch-backdrop {
+      position: relative;
+      width: min(440px, 84vw);
+      height: min(540px, 72vh);
+      background: linear-gradient(180deg, rgba(30, 27, 75, 0.55) 0%, rgba(30, 27, 75, 0.85) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: none;
+      border-radius: 9999px 9999px 0 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 2;
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.45);
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 92%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      position: relative;
+      z-index: 3;
+    }
+
+    .portrait-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: radial-gradient(circle at top, rgba(99, 102, 241, 0.35), rgba(30, 27, 75, 0.9));
+      color: #fff;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .portrait-fallback span {
+      width: 96px;
+      height: 96px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.75rem;
+      font-weight: 800;
+    }
+
+    .marquee-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.1rem;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.9;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      white-space: nowrap;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.85rem, 4.4vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 4px 24px rgba(15, 23, 42, 0.35);
+    }
+
+    .marquee-left {
+      animation: scrollLeft 28s linear infinite;
+    }
+
+    .marquee-right {
+      animation: scrollRight 30s linear infinite;
+    }
+
+    @keyframes scrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes scrollRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    .showcase-overlay-cta {
+      position: absolute;
+      bottom: 2.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .mouse-wheel {
+      width: 26px;
+      height: 42px;
+      border-radius: 9999px;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      display: flex;
+      justify-content: center;
+      padding-top: 7px;
+      background: rgba(15, 23, 42, 0.25);
+      backdrop-filter: blur(6px);
+    }
+
+    .mouse-wheel::before {
+      content: "";
+      width: 4px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #ffffff;
+      animation: wheelBounce 1.6s ease-in-out infinite;
+    }
+
+    @keyframes wheelBounce {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      60% { transform: translateY(10px); opacity: 0.35; }
+    }
+
+    /* Section Headers */
+    .section-header {
+      margin-bottom: 3rem;
+      max-width: 760px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-top: 0.9rem;
+      margin-bottom: 0.75rem;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    /* Glass Cards & Bento Grid */
+    .bento-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 1.85rem;
+      backdrop-filter: blur(14px);
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .bento-card:hover {
+      background: var(--glass-hover);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+    }
+
+    /* Section 3: About Me */
+    #about {
+      background: var(--bg-about);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #a7f3d0;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+
+    .location-tag {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .about-side-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+    }
+
+    .about-side-role {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.35rem;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .quick-link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 0.95rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .quick-link-item:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateX(3px);
+    }
+
+    .about-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+    }
+
+    .about-prose p strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Section 4: Bento-Grid Case Studies */
+    #projects {
+      background: var(--bg-projects);
+    }
+
+    .projects-bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+
+    @media (max-width: 920px) {
+      .span-7, .span-5, .span-6 {
+        grid-column: span 12;
+      }
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.14);
+      color: #f3e8ff;
+    }
+
+    .video-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fde047;
+    }
+
+    .project-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+      line-height: 1.25;
+    }
+
+    .project-summary {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .meta-group {
+      margin-bottom: 1rem;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.72rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .chip-skill {
+      background: rgba(192, 132, 252, 0.18);
+      border-color: rgba(216, 180, 254, 0.3);
+      color: #f3e8ff;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .video-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      color: #2e1065;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .video-btn:hover {
+      transform: translateY(-2px);
+      background: #f3e8ff;
+    }
+
+    .video-btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .video-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Section 5: Skills & Languages */
+    #skills {
+      background: var(--bg-skills);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .skill-card-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lang-item {
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 0.75rem;
+    }
+
+    .lang-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .lang-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .lang-level {
+      font-size: 0.76rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fce7f3;
+    }
+
+    .lang-detail {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section 6: Education & Certifications */
+    #certifications {
+      background: var(--bg-certs);
+    }
+
+    .edu-cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 860px) {
+      .edu-cert-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .timeline-item {
+      padding-left: 1rem;
+      border-left: 2px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .timeline-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fde68a;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .timeline-heading {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0.15rem 0;
+    }
+
+    .timeline-sub {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .cert-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .cert-list li {
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.92rem;
+    }
+
+    .cert-list li strong {
+      display: block;
+      font-size: 0.96rem;
+      color: #ffffff;
+    }
+
+    .cert-list li span {
+      font-size: 0.82rem;
+      color: #fde68a;
+    }
+
+    /* Section 7: Work Experience & Extracurricular Activities */
+    #experience {
+      background: var(--bg-experience);
+    }
+
+    .exp-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (max-width: 860px) {
+      .exp-split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .col-heading {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .role-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .role-meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fecaca;
+      margin-bottom: 0.35rem;
+    }
+
+    .role-title {
+      font-size: 1.14rem;
+      font-weight: 800;
+    }
+
+    .role-org {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.55rem;
+    }
+
+    .role-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section 8: Connect & Footer */
+    #connect {
+      background: var(--bg-connect);
+      text-align: center;
+    }
+
+    .connect-box {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .connect-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2.25rem 0 2.5rem;
+    }
+
+    .footer-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 1.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. HERO SECTION -->
+  <section id="hero" class="story-block">
+    <div class="container">
+      <div class="eyebrow-pill">
+        <span>University of Sri Jayewardenepura &bull; Colombo, Sri Lanka</span>
+      </div>
+      <h1 class="hero-title">Hey, I'm Kaveen Savindu Jayaweera</h1>
+      <p class="hero-subtitle">
+        Third-Year BSc (Hons) Business Information Systems Undergraduate &bull; Aspiring ERP &amp; Business Analytics Intern &bull; Aviation Enthusiast
+      </p>
+      <div class="hero-actions">
+        <a href="#about" class="btn-glass">About Me</a>
+        <a href="./Kaveen_CV.pdf" download="Kaveen_Savindu_Jayaweera_CV.pdf" class="btn-primary">
+          <span>Download CV</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+      </div>
+      <div class="scroll-hint">Scroll to explore</div>
+    </div>
+  </section>
+
+  <!-- 2. ROYAL INDIGO PORTRAIT & DUAL-DIRECTION KINETIC MARQUEE SHOWCASE -->
+  <section id="showcase" class="story-block">
+    <div class="marquee-layer" aria-hidden="true">
+      <div class="marquee-track marquee-left">
+        <span>ERP Systems &bull; Business Analytics &bull; Aviation Enthusiast &bull; Enterprise Digital Transformation &bull;&nbsp;</span>
+        <span>ERP Systems &bull; Business Analytics &bull; Aviation Enthusiast &bull; Enterprise Digital Transformation &bull;&nbsp;</span>
+      </div>
+      <div class="marquee-track marquee-right">
+        <span>SAP &amp; Power BI &bull; Supply Chain Operations &bull; Information Systems Undergraduate &bull; SQL &amp; Data Modeling &bull;&nbsp;</span>
+        <span>SAP &amp; Power BI &bull; Supply Chain Operations &bull; Information Systems Undergraduate &bull; SQL &amp; Data Modeling &bull;&nbsp;</span>
+      </div>
+    </div>
+
+    <div class="arch-backdrop">
+      <img
+        src="./profile.jpg"
+        alt="Kaveen Savindu Jayaweera"
+        class="portrait-img"
+        onerror="this.style.display='none'; document.getElementById('portraitFallback').style.display='flex';"
+      />
+      <div id="portraitFallback" class="portrait-fallback">
+        <span>K</span>
+        <strong>Kaveen Savindu Jayaweera</strong>
+      </div>
+    </div>
+
+    <div class="showcase-overlay-cta">
+      <a href="#certifications" class="btn-glass">My Education &rarr;</a>
+      <div class="mouse-wheel" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- 3. ABOUT ME SECTION -->
+  <section id="about" class="story-block">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow-pill">About Me</div>
+        <h2 class="section-title">Bridging Business Processes, Enterprise Systems &amp; Aviation</h2>
+      </div>
+
+      <div class="about-grid">
+        <!-- Left Info Card (No Portrait Box Above Status) -->
+        <aside class="bento-card">
+          <div class="status-row">
+            <span class="status-badge"><span class="status-dot"></span> Open to Internships</span>
+            <span class="location-tag">Colombo, Sri Lanka</span>
+          </div>
+          <h3 class="about-side-name">Kaveen Savindu Jayaweera</h3>
+          <p class="about-side-role">BSc (Hons) Business Information Systems &bull; University of Sri Jayewardenepura</p>
+
+          <div class="quick-links">
+            <a href="https://www.linkedin.com/in/kaveen-jayaweera" target="_blank" rel="noopener noreferrer" class="quick-link-item">
+              <span>LinkedIn Profile</span>
+              <span>&nearr;</span>
+            </a>
+            <a href="https://github.com/kaveensavindujayaweera" target="_blank" rel="noopener noreferrer" class="quick-link-item">
+              <span>GitHub Portfolio</span>
+              <span>&nearr;</span>
+            </a>
+            <a href="mailto:kaveensavindujayaweera@gmail.com" class="quick-link-item">
+              <span>Email Me</span>
+              <span>&nearr;</span>
+            </a>
+          </div>
+        </aside>
+
+        <!-- Right Exact About Narrative -->
+        <div class="bento-card about-prose">
+          <p>
+            I'm a third-year <strong>BSc (Hons) in Business Information Systems</strong> undergraduate at the <strong>University of Sri Jayewardenepura</strong>, with a growing interest in Enterprise Resource Planning (ERP), business processes, and data analytics.
+          </p>
+          <p>
+            My career goal is to develop my skills in <strong>ERP applications and enterprise systems</strong>, particularly in understanding how technology helps organizations improve their business operations. Through my academic studies, I'm building a foundation in databases, business analytics, and information systems, while developing practical skills in <strong>Microsoft Excel, Power BI, SQL</strong>, and related tools.
+          </p>
+          <p>
+            A field visit to <strong>C.W. Mackie PLC</strong> gave me an opportunity to observe how <strong>SAP and Power BI</strong> support real business operations. I've also gained valuable experience through university projects, student organization activities, and customer-facing work.
+          </p>
+          <p>
+            Beyond technology, I'm passionate about <strong>aviation</strong> and interested in how enterprise systems and digital transformation support the airline industry.
+          </p>
+          <p>
+            I'm currently exploring <strong>internship opportunities</strong> in ERP applications, enterprise systems, and related business analytics roles.
+          </p>
+          <p>
+            I'm always happy to connect with professionals, students, and others who share similar interests.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BENTO-GRID CASE STUDIES (PROJECTS) -->
+  <section id="projects" class="story-block">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow-pill">Bento-Grid Case Studies</div>
+        <h2 class="section-title">Featured Academic &amp; Systems Projects</h2>
+        <p class="section-desc">Click any project card or video button to watch the full project presentation and walkthrough on YouTube.</p>
+      </div>
+
+      <div class="projects-bento">
+        <!-- Card 1: C.W. Mackie PLC -->
+        <article class="bento-card project-card span-7" data-video-url="https://youtu.be/nk6rPkBPp0A?feature=shared">
+          <div>
+            <div class="card-top-meta">
+              <span class="project-tag">Enterprise ERP &amp; BI Field Study</span>
+              <span class="video-badge">&#9654; Watch Case Study</span>
+            </div>
+            <h3 class="project-title">C.W. Mackie PLC — Enterprise Analytics &amp; SAP Operations Study</h3>
+            <p class="project-summary">
+              Conducted an industry field study at C.W. Mackie PLC as part of the Business Analytics module at USJ to analyze how enterprise data flows across SAP ERP and Power BI dashboards to drive sales, inventory control, manufacturing visibility, and new product decisions.
+            </p>
+            <div class="meta-group">
+              <span class="meta-label">Tools &amp; Technologies</span>
+              <div class="chip-row">
+                <span class="chip">SAP ERP</span>
+                <span class="chip">Microsoft Power BI</span>
+                <span class="chip">DAX &amp; Power Query</span>
+                <span class="chip">Microsoft Excel</span>
+              </div>
+            </div>
+            <div class="meta-group">
+              <span class="meta-label">Skills Gained</span>
+              <div class="chip-row">
+                <span class="chip chip-skill">ERP Process Mapping</span>
+                <span class="chip chip-skill">Operational KPI Reporting</span>
+                <span class="chip chip-skill">Supply Chain Visibility</span>
+                <span class="chip chip-skill">Executive Storytelling</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="https://youtu.be/nk6rPkBPp0A?feature=shared" target="_blank" rel="noopener noreferrer" class="video-btn">
+              &#9654; Watch Field Study Video
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 2: HRM / Workplace Exhaustion Study -->
+        <article class="bento-card project-card span-5" data-video-url="https://m.youtube.com/watch?v=Qjmp1Ou8Hr4">
+          <div>
+            <div class="card-top-meta">
+              <span class="project-tag">Organizational Research</span>
+              <span class="video-badge">&#9654; Watch Study</span>
+            </div>
+            <h3 class="project-title">HRM &amp; Workplace Exhaustion Study</h3>
+            <p class="project-summary">
+              Investigated key drivers of employee burnout and workplace exhaustion across organizational workflows, translating qualitative and quantitative findings into actionable HR management recommendations.
+            </p>
+            <div class="meta-group">
+              <span class="meta-label">Tools &amp; Methods</span>
+              <div class="chip-row">
+                <span class="chip">Microsoft Excel</span>
+                <span class="chip">Survey Analytics</span>
+                <span class="chip">PowerPoint</span>
+              </div>
+            </div>
+            <div class="meta-group">
+              <span class="meta-label">Skills Gained</span>
+              <div class="chip-row">
+                <span class="chip chip-skill">Organizational Analysis</span>
+                <span class="chip chip-skill">Data Interpretation</span>
+                <span class="chip chip-skill">Structured Presentation</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="https://m.youtube.com/watch?v=Qjmp1Ou8Hr4" target="_blank" rel="noopener noreferrer" class="video-btn">
+              &#9654; Watch Presentation
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 3: Sahurda Mental Health Web App (Phase 1 & Phase 2) -->
+        <article class="bento-card project-card span-7" data-video-url="https://m.youtube.com/watch?v=wBDNDS6hm-w">
+          <div>
+            <div class="card-top-meta">
+              <span class="project-tag">Full-Stack Web &amp; Database Application</span>
+              <span class="video-badge">&#9654; Phase 1 &amp; Phase 2 Demos</span>
+            </div>
+            <h3 class="project-title">Sahurda — Mental Health Support Web Application</h3>
+            <p class="project-summary">
+              Designed and built a two-phase web platform addressing student and community mental health support—progressing from user research, authentication workflows, and problem validation in Phase 1 to relational database integration and interactive deployment in Phase 2.
+            </p>
+            <div class="meta-group">
+              <span class="meta-label">Languages &amp; Stack</span>
+              <div class="chip-row">
+                <span class="chip">HTML5</span>
+                <span class="chip">CSS3</span>
+                <span class="chip">JavaScript</span>
+                <span class="chip">PHP / Backend Logic</span>
+                <span class="chip">SQL / Relational DB</span>
+              </div>
+            </div>
+            <div class="meta-group">
+              <span class="meta-label">Skills Gained</span>
+              <div class="chip-row">
+                <span class="chip chip-skill">Database Design</span>
+                <span class="chip chip-skill">User Authentication</span>
+                <span class="chip chip-skill">Creative Problem Solving</span>
+                <span class="chip chip-skill">Product Pitching</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="https://m.youtube.com/watch?v=kVcjp7rlJEA" target="_blank" rel="noopener noreferrer" class="video-btn video-btn-secondary">
+              &#9654; Watch Phase 1
+            </a>
+            <a href="https://m.youtube.com/watch?v=wBDNDS6hm-w" target="_blank" rel="noopener noreferrer" class="video-btn">
+              &#9654; Watch Phase 2
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 4: Sri Lanka Railways Redesign & TravelMate -->
+        <article class="bento-card project-card span-5" data-video-url="https://github.com/kaveensavindujayaweera">
+          <div>
+            <div class="card-top-meta">
+              <span class="project-tag">DHack 1st Runner-Up &amp; Systems</span>
+              <span class="video-badge">UI/UX &amp; Database</span>
+            </div>
+            <h3 class="project-title">Sri Lanka Railways Redesign &amp; TravelMate Sri Lanka</h3>
+            <p class="project-summary">
+              Awarded <strong>1st Runner-Up at DHack Designathon</strong> for re-engineering the Sri Lanka Railways passenger experience in Figma &amp; Google Stitch, alongside architecting the database layer for the TravelMate Sri Lanka tourism platform.
+            </p>
+            <div class="meta-group">
+              <span class="meta-label">Languages &amp; Tools</span>
+              <div class="chip-row">
+                <span class="chip">Figma</span>
+                <span class="chip">Google Stitch</span>
+                <span class="chip">SQL &amp; MS Access</span>
+                <span class="chip">HTML / CSS</span>
+              </div>
+            </div>
+            <div class="meta-group">
+              <span class="meta-label">Skills Gained</span>
+              <div class="chip-row">
+                <span class="chip chip-skill">UX Auditing</span>
+                <span class="chip chip-skill">Rapid Prototyping</span>
+                <span class="chip chip-skill">Schema Modeling</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/kaveensavindujayaweera" target="_blank" rel="noopener noreferrer" class="video-btn video-btn-secondary">
+              View on GitHub &nearr;
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SKILLS & LANGUAGES SECTION -->
+  <section id="skills" class="story-block">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow-pill">Capabilities &amp; Toolset</div>
+        <h2 class="section-title">Technical, Analytical &amp; Communication Skills</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="bento-card">
+          <h3 class="skill-card-title">ERP &amp; Business Analytics</h3>
+          <div class="chip-row">
+            <span class="chip">SAP ERP Fundamentals</span>
+            <span class="chip">Microsoft Power BI</span>
+            <span class="chip">DAX</span>
+            <span class="chip">Power Query</span>
+            <span class="chip">Microsoft Excel</span>
+            <span class="chip">Business Process Analysis</span>
+          </div>
+        </div>
+
+        <div class="bento-card">
+          <h3 class="skill-card-title">Databases &amp; Web Technologies</h3>
+          <div class="chip-row">
+            <span class="chip">SQL</span>
+            <span class="chip">Microsoft Access</span>
+            <span class="chip">HTML5 &amp; CSS3</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">Figma</span>
+            <span class="chip">Google Stitch</span>
+          </div>
+        </div>
+
+        <div class="bento-card">
+          <h3 class="skill-card-title">Professional &amp; Aviation Domain</h3>
+          <div class="chip-row">
+            <span class="chip">Supply Chain Coordination</span>
+            <span class="chip">Flight Planning &amp; Dispatch</span>
+            <span class="chip">Airline Operations</span>
+            <span class="chip">Public Speaking</span>
+            <span class="chip">Stakeholder Communication</span>
+            <span class="chip">Problem Solving</span>
+          </div>
+        </div>
+
+        <div class="bento-card">
+          <h3 class="skill-card-title">Languages</h3>
+          <div class="lang-item">
+            <div class="lang-header">
+              <span>Sinhala</span>
+              <span class="lang-level">Native Proficiency</span>
+            </div>
+            <p class="lang-detail">Full fluency in speaking, writing, reading, and professional communication.</p>
+          </div>
+          <div class="lang-item">
+            <div class="lang-header">
+              <span>English</span>
+              <span class="lang-level">Professional Working Proficiency</span>
+            </div>
+            <p class="lang-detail">Confident in writing, speaking, reading comprehension, and document editing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. EDUCATION & CERTIFICATIONS -->
+  <section id="certifications" class="story-block">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow-pill">Academic Foundation &amp; Credentials</div>
+        <h2 class="section-title">Education &amp; Certifications</h2>
+      </div>
+
+      <div class="edu-cert-grid">
+        <div class="bento-card">
+          <h3 class="col-heading">Education</h3>
+          <div class="timeline-list">
+            <div class="timeline-item">
+              <div class="timeline-date">2024 &ndash; 2028 (Expected) &bull; Year 3</div>
+              <div class="timeline-heading">BSc (Hons) in Business Information Systems</div>
+              <div class="timeline-sub">University of Sri Jayewardenepura &mdash; Faculty of Management Studies and Commerce</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">Dec 2021 &ndash; Jan 2024</div>
+              <div class="timeline-heading">G.C.E. Advanced Level (Commerce Stream)</div>
+              <div class="timeline-sub">Bandaranayake College, Gampaha &mdash; 3 A Passes (Economics, Business Studies, Accounting) &bull; District Rank 85</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">Jun 2015 &ndash; Dec 2021</div>
+              <div class="timeline-heading">G.C.E. Ordinary Level</div>
+              <div class="timeline-sub">Galahitiyawa Central College &mdash; 5 As (including Mathematics, ICT &amp; English), 1 B, 3 Cs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-card">
+          <h3 class="col-heading">Certifications &amp; Specialized Learning</h3>
+          <ul class="cert-list">
+            <li>
+              <strong>Analysis and Reporting for Supply Chain Management</strong>
+              <span>Project Management Institute (PMI) &bull; 2026</span>
+            </li>
+            <li>
+              <strong>International Logistics &amp; The AI-Driven Supply Chain Manager</strong>
+              <span>LinkedIn Learning &bull; 2026</span>
+            </li>
+            <li>
+              <strong>Diploma in Aviation, Airlines, Air Transportation &amp; Airports</strong>
+              <span>Udemy &bull; 2026</span>
+            </li>
+            <li>
+              <strong>Data Science &amp; Analytics</strong>
+              <span>HP LIFE &bull; 2025</span>
+            </li>
+            <li>
+              <strong>Airline Operations: Flight Planning &amp; Flight Dispatch</strong>
+              <span>Udemy &bull; 2025</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. WORK EXPERIENCE & EXTRACURRICULAR ACTIVITIES (SEPARATED) -->
+  <section id="experience" class="story-block">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow-pill">Experience &amp; Campus Involvement</div>
+        <h2 class="section-title">Work Experience &amp; Extracurricular Activities</h2>
+      </div>
+
+      <div class="exp-split-grid">
+        <!-- Left Column: Commercial Work Experience -->
+        <div>
+          <h3 class="col-heading">Work Experience</h3>
+          <div class="role-stack">
+            <div class="bento-card">
+              <div class="role-meta">Dec 2025 &bull; Seasonal &bull; Kiribathgoda</div>
+              <div class="role-title">Sales Promoter</div>
+              <div class="role-org">Ebony Holdings (Pvt) Ltd</div>
+              <p class="role-desc">
+                Supported customer-facing promotional campaigns, product demonstrations, and frontline customer engagement while strengthening communication and workload prioritization.
+              </p>
+            </div>
+
+            <div class="bento-card">
+              <div class="role-meta">Jul 2024 &ndash; Dec 2024 &bull; Concurrent Roles</div>
+              <div class="role-title">Sales Representative &amp; Retail Cashier</div>
+              <div class="role-org">Anusha Distributors</div>
+              <p class="role-desc">
+                Managed a portfolio of over 50 retail accounts, improving customer satisfaction by 20% through consistent relationship management, upselling, and accurate POS cash handling.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Extracurricular & Student Leadership -->
+        <div>
+          <h3 class="col-heading">Extracurricular Activities</h3>
+          <div class="role-stack">
+            <div class="bento-card">
+              <div class="role-meta">Jul 2026 &ndash; Present &bull; 2026/27 Term</div>
+              <div class="role-title">Supply Chain Coordinator (Logistics &amp; Operations)</div>
+              <div class="role-org">USJ ISACA Student Group</div>
+              <p class="role-desc">
+                Manage inventory, vendor purchasing, and end-to-end logistics coordination for university cybersecurity and IT governance events, collaborating with organizing committees to streamline resource allocation.
+              </p>
+            </div>
+
+            <div class="bento-card">
+              <div class="role-meta">Mar 2025 &ndash; Present</div>
+              <div class="role-title">Active Member &amp; Student Society Contributor</div>
+              <div class="role-org">Students' Association of Information Technology (S@IT) &bull; Flair Club &bull; Adventure Club</div>
+              <p class="role-desc">
+                Collaborate on faculty technology initiatives, hackathons, and university club activities at the University of Sri Jayewardenepura.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONNECT & FOOTER -->
+  <section id="connect" class="story-block">
+    <div class="container connect-box">
+      <div class="eyebrow-pill">Let's Connect</div>
+      <h2 class="section-title">Open to ERP &amp; Business Analytics Internships</h2>
+      <p class="section-desc">
+        Whether you are hiring for an ERP applications or business analytics internship, or simply share an interest in enterprise systems and aviation, feel free to reach out.
+      </p>
+
+      <div class="connect-links">
+        <a href="mailto:kaveensavindujayaweera@gmail.com" class="btn-primary">
+          kaveensavindujayaweera@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/kaveen-jayaweera" target="_blank" rel="noopener noreferrer" class="btn-glass">
+          LinkedIn &nearr;
+        </a>
+        <a href="https://github.com/kaveensavindujayaweera" target="_blank" rel="noopener noreferrer" class="btn-glass">
+          GitHub &nearr;
+        </a>
+        <a href="./Kaveen_CV.pdf" download="Kaveen_Savindu_Jayaweera_CV.pdf" class="btn-glass">
+          Download CV &darr;
+        </a>
+      </div>
+
+      <div class="footer-note">
+        &copy; 2026 Kaveen Savindu Jayaweera. Built for GitHub Pages.
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Make every project card cleanly open its primary YouTube/project link without blocking inner buttons
+    document.querySelectorAll('.project-card[data-video-url]').forEach(function (card) {
+      card.addEventListener('click', function (event) {
+        if (event.target.closest('a, button')) {
+          return;
+        }
+        var url = card.getAttribute('data-video-url');
+        if (url) {
+          window.open(url, '_blank', 'noopener,noreferrer');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
